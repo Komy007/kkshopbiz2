@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KK SHOP — Cambodia Investment Deck 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231E2A5E'/%3E%3Ctext x='50' y='66' font-family='Georgia,serif' font-size='44' font-weight='900' fill='%23E8A020' text-anchor='middle'%3EKK%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Sans+Khmer:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== VARIABLES ===== */
+:root{
+  --navy:#0f1a3d;
+  --navy2:#172050;
+  --navy3:#1e2a5e;
+  /* KKShop brand colors — KK=orange, Shop=teal-blue */
+  --red:#FF6600;
+  --red2:#FF8533;
+  --gold:#FF6600;
+  --gold2:#FF8533;
+  --gold3:#FFD9B3;
+  --green:#059669;
+  --green2:#10b981;
+  --blue:#009FD4;
+  --kkorg:#FF6600;
+  --kkorgl:#FF8533;
+  --kkblue:#009FD4;
+  --kkblue2:#33B8E0;
+  --white:#fff;
+  --ice:#f0f4ff;
+  --slate:#94a3b8;
+  --slate2:#64748b;
+  --text:#1e293b;
+  --card:rgba(15,26,61,0.78);
+  --card2:rgba(30,42,94,0.6);
+  --border:rgba(232,160,32,0.18);
+  --border2:rgba(255,255,255,0.08);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --t:.5s var(--ease);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Noto Sans KR',sans-serif;background:var(--navy);color:#f1f5f9;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+
+/* ===== CANVAS BG ===== */
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ===== INTRO ===== */
+#intro{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(ellipse at 50% 55%,#0d1836 0%,#03070f 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .9s var(--ease),visibility .9s;
+}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none}
+.i-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(232,160,32,.12);
+  animation:rp 3.5s ease-in-out infinite;
+}
+@keyframes rp{0%{transform:scale(.6);opacity:0}50%{opacity:1}100%{transform:scale(1.6);opacity:0}}
+#ilogo{
+  font-family:'Cinzel',serif;font-weight:900;
+  font-size:clamp(3rem,9vw,5.8rem);letter-spacing:.14em;
+  animation:lf 2s var(--ease) forwards;position:relative;z-index:1;
+}
+#isub{
+  margin-top:14px;font-size:clamp(.68rem,2.2vw,.88rem);
+  letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(232,160,32,.55);
+  animation:fu .9s var(--ease) .7s both;
+}
+@keyframes lf{0%{filter:blur(18px);opacity:0;transform:scale(1.1)}65%{filter:blur(0);opacity:1;transform:scale(1)}100%{filter:blur(0);opacity:1}}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== PROGRESS BAR ===== */
+#pbar{position:fixed;top:0;left:0;height:2px;z-index:800;background:linear-gradient(90deg,var(--kkorg),var(--kkblue));width:0;transition:width .2s ease}
+
+/* ===== TOP NAV ===== */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:0 1.5rem;height:52px;
+  display:flex;align-items:center;gap:1rem;
+  background:rgba(9,16,45,.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border2);
+}
+.nav-logo{
+  font-family:'Cinzel',serif;font-weight:900;font-size:1.1rem;
+  letter-spacing:.08em;flex-shrink:0;
+  color:var(--kkorg);-webkit-text-fill-color:var(--kkorg);
+}
+.nav-logo span{color:var(--kkblue);-webkit-text-fill-color:var(--kkblue)}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  white-space:nowrap;padding:5px 10px;border-radius:5px;
+  font-size:.68rem;font-weight:600;color:rgba(168,184,224,.85);
+  text-decoration:none;transition:.2s;flex-shrink:0;
+}
+.nav-links a:hover,.nav-links a.on{background:var(--red);color:#fff}
+/* lang toggle — 3-way */
+.lang-sel{display:flex;gap:3px;background:rgba(255,255,255,.07);border-radius:30px;padding:3px;flex-shrink:0}
+.lang-sel button{padding:4px 9px;border-radius:20px;border:none;background:transparent;color:rgba(200,212,240,.55);font-size:.67rem;font-weight:700;cursor:pointer;transition:.22s;letter-spacing:.04em;white-space:nowrap}
+.lang-sel button.on{background:var(--gold);color:var(--navy)}
+[data-lang="ko"] .lang-sel button[data-l="ko"].on{background:var(--red);color:#fff}
+[data-lang="kh"] .lang-sel button[data-l="kh"].on{background:linear-gradient(90deg,#032ea1,#e00025);color:#fff}
+
+/* mobile menu */
+.nav-ham{display:none;background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer;padding:4px;flex-shrink:0}
+@media(max-width:700px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:52px;left:0;right:0;background:rgba(9,16,45,.97);padding:12px;z-index:400;border-bottom:1px solid var(--border2);max-height:calc(100vh - 52px);overflow-y:auto}
+  .nav-links.open a{padding:10px 14px;border-radius:8px;font-size:.8rem}
+  .nav-ham{display:block}
+  /* section padding */
+  .sec{padding:70px 18px 50px}
+  /* grids → single column */
+  .g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  .pain-grid{grid-template-columns:1fr}
+  /* hide position matrix axis labels overflow */
+  .pos-matrix{height:240px}
+  /* contact buttons full width */
+  .cta-btn{padding:14px 16px}
+  /* table font small */
+  table{font-size:.72rem}
+  th,td{padding:8px 9px}
+  /* ibox */
+  .ibox{padding:16px 18px;max-width:100%}
+  /* h1 smaller */
+  h1{font-size:clamp(2rem,9vw,4rem)}
+  /* tag */
+  .tag{font-size:.6rem}
+  /* hbadge */
+  .hbadge{font-size:.62rem;padding:5px 12px}
+}
+
+/* ===== SIDE DOTS ===== */
+#sdots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:200;display:flex;flex-direction:column;gap:9px}
+.sd{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18);cursor:pointer;transition:var(--t)}
+.sd.on{background:var(--gold);box-shadow:0 0 8px var(--gold);transform:scale(1.8)}
+@media(max-width:700px){#sdots{display:none}}
+
+/* ===== LANG VISIBILITY ===== */
+.en,.ko,.kh{transition:none}
+[data-lang="en"] .ko,[data-lang="en"] .kh{display:none!important}
+[data-lang="ko"] .en,[data-lang="ko"] .kh{display:none!important}
+[data-lang="kh"] .en,[data-lang="kh"] .ko{display:none!important}
+.kh{font-family:'Noto Sans Khmer','Inter',sans-serif;line-height:1.85}
+
+/* ===== SECTION BASE ===== */
+.sec{position:relative;z-index:1;padding:80px clamp(18px,7vw,100px) 60px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.sec:nth-child(odd){background:rgba(255,255,255,0)}
+.sec:nth-child(even){background:rgba(255,255,255,.012)}
+.sec-cover{background:transparent!important;min-height:100vh}
+
+/* ===== TYPOGRAPHY ===== */
+.tag{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;
+  font-family:'Cinzel',serif;font-size:.68rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+}
+.tag::before{content:'';width:22px;height:1px;background:var(--gold);display:block}
+h1{
+  font-size:clamp(2.4rem,5.5vw,5rem);font-weight:900;
+  line-height:1.1;letter-spacing:-.03em;margin-bottom:18px;
+  background:linear-gradient(145deg,#fff 20%,var(--gold3) 70%,var(--gold2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+h2{font-size:clamp(1.45rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em;color:#fff;margin-bottom:6px}
+.h2bar{width:32px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;margin:8px 0 22px}
+.desc{font-size:clamp(.88rem,2vw,1rem);line-height:1.78;color:var(--slate);max-width:600px;margin-bottom:28px}
+
+/* ===== GRID ===== */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.span2{grid-column:1/-1}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:16px;padding:22px;
+  backdrop-filter:blur(14px);position:relative;overflow:hidden;
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+}
+.card::before{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,rgba(232,160,32,.03) 0%,transparent 60%);pointer-events:none}
+.card:hover{transform:translateY(-3px);border-color:rgba(232,160,32,.25);box-shadow:0 16px 50px rgba(0,0,0,.3)}
+.card.navy{background:rgba(14,24,60,.85);border-color:rgba(59,78,140,.4)}
+.card.dark{background:rgba(37,50,112,.75);border-color:rgba(59,78,140,.5)}
+.card.gl{border-left:3px solid var(--gold)}
+.card.bl{border-left:3px solid var(--blue)}
+.card.rl{border-left:3px solid var(--red)}
+.card.gl2{border-left:3px solid var(--green2)}
+.card.gt{border-top:3px solid var(--gold)}
+.card.rt{border-top:3px solid var(--red)}
+.card.bt{border-top:3px solid var(--blue)}
+.card.grt{border-top:3px solid var(--green2)}
+.card.span2{grid-column:1/-1}
+.big{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:900;letter-spacing:-.02em;color:var(--gold2);line-height:1;margin-bottom:6px}
+.big.w{color:#fff}.big.r{color:var(--red2)}.big.g{color:var(--green2)}.big.b{color:var(--blue)}
+.lbl{font-size:.83rem;font-weight:700;color:#fff;margin-bottom:5px;line-height:1.3}
+.sub{font-size:.8rem;color:var(--slate);line-height:1.55}
+
+/* ===== HERO BADGE ===== */
+.hbadge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 16px;border-radius:30px;border:1px solid var(--border);
+  background:rgba(232,160,32,.07);
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;
+  color:var(--gold2);margin-bottom:20px;text-transform:uppercase;
+}
+.hbadge .dot{width:6px;height:6px;border-radius:50%;background:var(--green2);animation:bk 2s ease infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.2}}
+.chip{
+  display:inline-block;padding:4px 12px;border-radius:20px;
+  font-size:.7rem;font-weight:700;letter-spacing:.04em;
+  background:rgba(232,160,32,.1);color:var(--gold2);border:1px solid rgba(232,160,32,.18);
+  margin:3px;
+}
+.chip.b{background:rgba(37,99,235,.1);color:#60a5fa;border-color:rgba(37,99,235,.2)}
+.chip.g{background:rgba(16,185,129,.1);color:var(--green2);border-color:rgba(16,185,129,.2)}
+.chip.r{background:rgba(212,38,79,.1);color:var(--red2);border-color:rgba(212,38,79,.2)}
+
+/* ===== HERO INVEST BOX ===== */
+.ibox{
+  display:inline-block;margin-top:22px;padding:22px 28px;
+  border-radius:16px;border:1px solid var(--border);
+  background:rgba(15,26,61,.85);backdrop-filter:blur(12px);
+  max-width:460px;
+}
+.ibox .amt{
+  font-size:clamp(2rem,4vw,3.2rem);font-weight:900;letter-spacing:-.03em;
+  background:linear-gradient(90deg,#fff 30%,var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.ibox .eq{color:var(--slate);font-size:.83rem;margin-top:4px}
+.ibox .eq strong{color:var(--gold2)}
+
+/* ===== TABLES ===== */
+.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:13px;border:1px solid rgba(232,160,32,.1);background:var(--card);backdrop-filter:blur(10px)}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th{background:rgba(7,13,40,.92);color:var(--gold2);font-weight:700;padding:12px 13px;border-bottom:2px solid rgba(232,160,32,.12);text-align:left;white-space:nowrap}
+th.build{background:rgba(30,42,94,.95);color:#a8b8e0}
+td{padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--slate);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02);color:#fff}
+td.lbl2{color:#fff;font-weight:700}
+td.pos{background:rgba(5,150,105,.12);color:var(--green2)!important;font-weight:700}
+td.neg{background:rgba(212,38,79,.1);color:var(--red2)!important;font-weight:700}
+td.hi{color:var(--gold2)!important;font-weight:700}
+td.mu{color:var(--slate2)!important}
+
+/* ===== KV ROWS ===== */
+.kv{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:8px;gap:10px}
+.kv:nth-child(even){background:rgba(255,255,255,.04)}
+.kv .k{font-size:.82rem;font-weight:600;color:var(--slate);flex-shrink:0}
+.kv .v{font-size:.85rem;font-weight:700;color:#fff;text-align:right}
+.kv .v.gold{color:var(--gold2)}
+
+/* ===== PROGRESS BARS ===== */
+.prog{margin-bottom:16px}
+.prog-row{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:5px}
+.prog-row .pk{color:#fff;font-weight:600}
+.prog-row .pv{color:var(--gold2);font-weight:700}
+.prog-track{height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--gold));width:0;transition:width 1.3s var(--ease)}
+
+/* ===== COMPARISON TABLE ===== */
+.comp-tbl th{background:var(--navy2);color:var(--gold2)}
+.comp-tbl th.kk{color:#fff;background:var(--red)}
+.comp-tbl td.kk{color:var(--gold2)!important;font-weight:700}
+
+/* ===== INFO BAR ===== */
+.infobar{background:rgba(30,42,94,.7);border:1px solid rgba(59,78,140,.5);border-radius:10px;padding:12px 16px;font-size:.82rem;color:#c8d4f0;margin-top:14px}
+.infobar strong{color:var(--gold2)}
+.warn{background:rgba(232,160,32,.08);border:1px solid rgba(232,160,32,.2);border-radius:10px;padding:12px 16px;font-size:.82rem;color:#fde8b0}
+.ok-card{background:rgba(5,150,105,.1);border:1px solid rgba(16,185,129,.25);border-radius:12px;padding:18px}
+.ok-card h4{color:var(--green2);font-size:.9rem;margin-bottom:10px}
+.warn-card{background:rgba(232,160,32,.07);border:1px solid rgba(232,160,32,.25);border-radius:12px;padding:18px}
+.warn-card h4{color:var(--gold2);font-size:.9rem;margin-bottom:10px}
+.ok-card li,.warn-card li{font-size:.8rem;color:var(--slate);margin-left:16px;margin-bottom:6px;line-height:1.55}
+.ok-card li strong,.warn-card li strong{color:#fff}
+
+/* ===== TIER TABLE ===== */
+.tier-tbl th{background:var(--navy2);color:var(--gold2);padding:10px 12px}
+.tier-tbl td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05)}
+.tier-tbl td.rate{color:var(--gold2);font-weight:700;text-align:right}
+.tier-tbl tr.tot td{background:var(--red);color:#fff!important;font-weight:700}
+
+/* ===== SNS TABLE ===== */
+.sns-tbl td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);font-size:.8rem}
+.sns-tbl th{padding:10px 12px;font-size:.78rem}
+.pri-hi{color:var(--red2)!important;font-weight:700}
+
+/* ===== PAIN POINTS ===== */
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.pain-card{display:flex;gap:12px;padding:16px;background:var(--card);border:1px solid var(--border2);border-radius:14px}
+.pain-side{flex:1;min-width:0}
+.pain-divider{width:2px;background:rgba(255,255,255,.1);border-radius:1px;flex-shrink:0}
+.pain-title{font-size:.82rem;font-weight:700;margin-bottom:6px}
+.pain-text{font-size:.78rem;color:var(--slate);line-height:1.55}
+.pain-title.r{color:var(--red2)}.pain-title.g{color:var(--green2)}
+
+/* ===== POSITIONING MATRIX ===== */
+.pos-matrix{
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  height:300px;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;
+}
+.pos-q{position:relative;padding:8px;font-size:.7rem;color:rgba(255,255,255,.3)}
+.pos-q:nth-child(1){background:rgba(37,99,235,.06);border-right:1px dashed rgba(255,255,255,.1);border-bottom:1px dashed rgba(255,255,255,.1)}
+.pos-q:nth-child(2){background:rgba(232,160,32,.07);border-bottom:1px dashed rgba(255,255,255,.1)}
+.pos-q:nth-child(3){background:rgba(255,255,255,.02);border-right:1px dashed rgba(255,255,255,.1)}
+.pos-q:nth-child(4){background:rgba(232,160,32,.04)}
+.pos-badge{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pos-circle{width:44px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem}
+.pos-name{font-size:.68rem;font-weight:700;color:#fff}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
+.cta-btn{
+  display:flex;align-items:center;gap:14px;padding:16px 20px;
+  border-radius:14px;font-weight:700;font-size:.9rem;text-decoration:none;
+  transition:var(--t);cursor:pointer;border:none;position:relative;overflow:hidden;
+}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.cta-btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);opacity:0;transition:.3s}
+.cta-btn:hover::after{opacity:1}
+.ci{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+.ct{display:flex;flex-direction:column}
+.ct small{font-size:.68rem;font-weight:500;opacity:.7;margin-bottom:1px}
+.ct strong{font-size:.9rem}
+.ck{background:linear-gradient(135deg,#FFE812,#fdd900);color:#191919}
+.ck .ci{background:rgba(0,0,0,.1)}
+.ctg{background:linear-gradient(135deg,#229ED9,#1a88c9);color:#fff}
+.ctg .ci{background:rgba(255,255,255,.15)}
+.cph{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.cph .ci{background:rgba(255,255,255,.15)}
+.cem{background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.12)}
+.cem .ci{background:rgba(255,255,255,.08)}
+
+/* ===== TERMS CARD ===== */
+.terms{background:linear-gradient(135deg,rgba(30,42,94,.7),rgba(212,38,79,.1));border:1px solid rgba(232,160,32,.2);border-radius:18px;padding:26px}
+
+/* ===== SCROLL HINT ===== */
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;opacity:.4;animation:bbl 2s ease infinite}
+@keyframes bbl{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.scroll-hint span{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:#fff}
+
+/* ===== ANIMATE IN ===== */
+.ani{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.ani.d1{transition-delay:.1s}.ani.d2{transition-delay:.2s}.ani.d3{transition-delay:.3s}.ani.d4{transition-delay:.4s}
+.sec.vis .ani{opacity:1;transform:none}
+
+/* ===== TOAST ===== */
+#toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#FFE812;color:#111;font-weight:700;font-size:.83rem;
+  padding:11px 22px;border-radius:30px;z-index:9000;
+  transition:.45s var(--ease);pointer-events:none;white-space:nowrap;
+  box-shadow:0 8px 30px rgba(0,0,0,.3);
+}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ===== FOOTER ===== */
+.foot{text-align:center;padding:16px 0 10px;font-size:.7rem;color:var(--slate2);letter-spacing:.05em}
+.foot a{color:var(--gold);text-decoration:none}
+
+/* ===== EXTRA MOBILE FIXES ===== */
+@media(max-width:480px){
+  /* readable body text */
+  .sub{font-size:.82rem!important;line-height:1.6}
+  .lbl{font-size:.86rem!important}
+  .kv .k,.kv .v{font-size:.82rem!important}
+  /* pain cards stack vertically inside */
+  .pain-card{flex-direction:column}
+  .pain-divider{width:100%;height:1px;margin:8px 0}
+  /* pos matrix tighter */
+  .pos-matrix{height:200px}
+  .pos-circle{width:36px;height:26px;font-size:.68rem}
+  .pos-name{font-size:.6rem}
+  /* contact grid single col */
+  .contact-grid{grid-template-columns:1fr}
+  /* terms kv */
+  .terms .kv{flex-wrap:wrap;gap:4px}
+  /* chip wrap */
+  .chip{font-size:.65rem;padding:3px 9px}
+  /* big numbers slightly smaller on tiny screens */
+  .big{font-size:clamp(1.5rem,7vw,2rem)!important}
+  /* intro logo */
+  #ilogo{font-size:clamp(2.4rem,11vw,4rem)!important}
+  /* g2 single col on very small */
+  .g2{grid-template-columns:1fr}
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(232,160,32,.3);border-radius:2px}
+</style>
+</head>
+<body data-lang="en">
+
+<canvas id="bgc"></canvas>
+<div id="pbar"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+    <div class="i-ring" style="width:140px;height:140px;animation-delay:0s"></div>
+    <div class="i-ring" style="width:260px;height:260px;animation-delay:.4s"></div>
+    <div class="i-ring" style="width:400px;height:400px;animation-delay:.8s"></div>
+    <div class="i-ring" style="width:560px;height:560px;animation-delay:1.2s"></div>
+  </div>
+  <div id="ilogo"><span style="-webkit-text-fill-color:#FF6600;color:#FF6600">KK</span><span style="-webkit-text-fill-color:#E8302A;color:#E8302A">S</span><span style="-webkit-text-fill-color:#F5C400;color:#F5C400">H</span><span style="-webkit-text-fill-color:#2DB34A;color:#2DB34A">O</span><span style="-webkit-text-fill-color:#3BB8E0;color:#3BB8E0">P</span></div>
+  <div id="isub">Cambodia · Premium Investment Deck · 2026</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="https://www.kkshop.cc" target="_blank" class="nav-logo" style="text-decoration:none">KK<span style="-webkit-text-fill-color:#E8302A;color:#E8302A">S</span><span style="-webkit-text-fill-color:#F5C400;color:#F5C400">h</span><span style="-webkit-text-fill-color:#2DB34A;color:#2DB34A">o</span><span style="-webkit-text-fill-color:#3BB8E0;color:#3BB8E0">p</span></a>
+  <button class="nav-ham" id="ham">☰</button>
+  <div class="nav-links" id="navlinks">
+    <a href="#cover" class="en">Home</a><a href="#cover" class="ko">홈</a><a href="#cover" class="kh">ទំព័រដើម</a>
+    <a href="#summary" class="en">Summary</a><a href="#summary" class="ko">핵심 요약</a><a href="#summary" class="kh">សង្ខេប</a>
+    <a href="#market" class="en">Market</a><a href="#market" class="ko">시장</a><a href="#market" class="kh">ទីផ្សារ</a>
+    <a href="#segments" class="en">Segments</a><a href="#segments" class="ko">소비자</a><a href="#segments" class="kh">ក្រុមអ្នកទិញ</a>
+    <a href="#painpoints" class="en">Pain Points</a><a href="#painpoints" class="ko">불만 해소</a><a href="#painpoints" class="kh">បញ្ហា</a>
+    <a href="#solution" class="en">Solution</a><a href="#solution" class="ko">솔루션</a><a href="#solution" class="kh">ដំណោះស្រាយ</a>
+    <a href="#competition" class="en">Competition</a><a href="#competition" class="ko">경쟁 분석</a><a href="#competition" class="kh">ប្រកួតប្រជែង</a>
+    <a href="#bizmodel" class="en">Biz Model</a><a href="#bizmodel" class="ko">수익 구조</a><a href="#bizmodel" class="kh">គំរូអាជីវ</a>
+    <a href="#pl" class="en">P&amp;L</a><a href="#pl" class="ko">손익 계산</a><a href="#pl" class="kh">ចំណូល-ចំណាយ</a>
+    <a href="#funding" class="en">Funding</a><a href="#funding" class="ko">자금 조달</a><a href="#funding" class="kh">ថវិកា</a>
+    <a href="#team" class="en">Team</a><a href="#team" class="ko">팀</a><a href="#team" class="kh">ក្រុម</a>
+    <a href="#closing" class="en">Invest</a><a href="#closing" class="ko">투자 조건</a><a href="#closing" class="kh">វិនិយោគ</a>
+  </div>
+  <div class="lang-sel" id="langSel">
+    <button data-l="en" class="on">EN</button>
+    <button data-l="ko">한국어</button>
+    <button data-l="kh">ខ្មែរ</button>
+  </div>
+</nav>
+
+<!-- SIDE DOTS -->
+<div id="sdots"></div>
+
+<!-- ==================== SECTIONS ==================== -->
+
+<!-- 1. COVER -->
+<section class="sec sec-cover" id="cover" data-lbl="Cover">
+  <div class="hbadge ani"><div class="dot"></div><span class="en">Live Investment Opportunity · 2026</span><span class="ko">투자 기회 · 2026년</span><span class="kh">ឱកាសវិនិយោគ · ២០២៦</span></div>
+  <div class="tag ani d1"><span class="en">Premium Investment Proposal</span><span class="ko">프리미엄 투자 제안서</span><span class="kh">សំណើវិនិយោគពិសេស</span></div>
+  <h1 class="ani d1"><a href="https://www.kkshop.cc" target="_blank" style="text-decoration:none;-webkit-text-fill-color:inherit;color:inherit;cursor:pointer" title="Visit kkshop.cc →">KK<span style="-webkit-text-fill-color:#E8302A;color:#E8302A">S</span><span style="-webkit-text-fill-color:#F5C400;color:#F5C400">H</span><span style="-webkit-text-fill-color:#2DB34A;color:#2DB34A">O</span><span style="-webkit-text-fill-color:#3BB8E0;color:#3BB8E0">P</span></a><br>Cambodia</h1>
+  <p class="desc en ani d2">Cambodia's first dedicated Korean goods e-commerce platform — combining home-shopping authenticity with open-market scale across a nation of 17.9 million consumers.</p>
+  <p class="desc ko ani d2">캄보디아 최초 한국 상품 전문 이커머스 플랫폼 — 홈쇼핑 신뢰도와 오픈마켓 확장성을 1,790만 소비자에게 동시 제공.</p>
+  <p class="desc kh ani d2">វេទិកា E-Commerce ដំបូងគេក្នុងប្រទេសកម្ពុជា ឧទ្ទិសដល់ទំនិញកូរ៉េ — ផ្សំភាព Home Shopping ជំនឿ ជាមួយ Open Market ដើម្បីអ្នកប្រើប្រាស់ ១៧.៩ លាននាក់</p>
+  <div class="ibox ani d3">
+    <div style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--slate);margin-bottom:5px" class="en">Total Investment Ask</div>
+    <div style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--slate);margin-bottom:5px" class="ko">투자 유치 목표액</div>
+    <div style="font-size:.75rem;color:var(--slate);margin-bottom:5px" class="kh">ទឹកប្រាក់វិនិយោគសរុប</div>
+    <div class="amt">$200,000 USD</div>
+    <div class="eq en">Equity: <strong>40%</strong> · Break-Even: <strong>Month 11</strong> · Year-2 Net Profit: <strong>~$308K</strong></div>
+    <div class="eq ko">지분: <strong>40%</strong> · 흑자전환: <strong>11개월 차</strong> · 2년 차 순이익: <strong>~$308K</strong></div>
+    <div class="eq kh">ភាគហ៊ុន: <strong>40%</strong> · BEP: <strong>ខែទី ១១</strong> · ចំណេញសុទ្ធ Y2: <strong>~$308K</strong></div>
+  </div>
+  <div style="margin-top:18px" class="ani d4">
+    <span class="chip g en ko">● Live Platform</span><span class="chip g kh">● វេទិការដំណើរការ</span>
+    <span class="chip">www.kkshop.cc</span>
+    <span class="chip b en">29 Yrs Local Expertise</span><span class="chip b ko">현지 29년 전문성</span><span class="chip b kh">បទពិសោធន៍ ២៩ ឆ្នាំ</span>
+    <span class="chip">LTV/CAC: 11.4×</span>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div>
+</section>
+
+<!-- 2. SUMMARY -->
+<section class="sec" id="summary" data-lbl="Summary">
+  <div class="tag ani"><span class="en">01 · Executive Summary</span><span class="ko">01 · 핵심 요약</span><span class="kh">០១ · សេចក្តីសង្ខេប</span></div>
+  <h2 class="ani d1"><span class="en">Executive Summary</span><span class="ko">핵심 요약</span><span class="kh">សេចក្តីសង្ខេបប្រតិបត្តិ</span></h2>
+  <div class="h2bar ani d1"></div>
+  <p class="desc en ani d2">KK Shop — Cambodia's First Dedicated Korean-Goods E-Commerce Platform. Four headline metrics proving this is the highest-conviction K-commerce opportunity in Southeast Asia.</p>
+  <p class="desc ko ani d2">KK Shop — 캄보디아 최초 한국 가성비 상품 전문 이커머스. 동남아 최고의 K-커머스 투자 기회를 증명하는 4대 핵심 지표.</p>
+  <p class="desc kh ani d2">KK Shop — វេទិកា E-Commerce ដំបូងគេ ឧទ្ទិសដល់ទំនិញ K-ស ក្នុងប្រទេសកម្ពុជា។ លេខ ៤ ស្នូល ដែលបញ្ជាក់ ថា នេះ ជាឱកាស K-Commerce ដ៏ល្អបំផុត នៅអាស៊ីអាគ្នេយ៍។</p>
+  <div class="g4 ani d3">
+    <div class="card gl"><div class="big w" data-count="200" data-pre="$" data-suf="K">$0K</div><div class="lbl en">Investment Target</div><div class="lbl ko">투자 유치 목표</div><div class="lbl kh">គោលដៅវិនិយោគ</div><div class="sub en">2-phase milestone-gated deployment</div><div class="sub ko">2단계 마일스톤 연동 집행</div><div class="sub kh">ការអនុវត្ត ២ ដំណាក់កាល</div></div>
+    <div class="card gl"><div class="big w">Month 11</div><div class="lbl en">Break-Even Point</div><div class="lbl ko">BEP 달성 시점</div><div class="lbl kh">BEP — ចំណុចស្មើ</div><div class="sub en">Net profitability within 11 months</div><div class="sub ko">11개월 내 순이익 흑자 전환</div><div class="sub kh">ចំណេញក្នុងរយៈពេល ១១ ខែ</div></div>
+    <div class="card gl"><div class="big w" data-count="80" data-suf=" SKUs">0 SKUs</div><div class="lbl en">Direct-Sourced Catalog</div><div class="lbl ko">직매입 핵심 품목</div><div class="lbl kh">ទំនិញនាំចូលដោយផ្ទាល់</div><div class="sub en">100% authentic Beauty · Health · Essentials</div><div class="sub ko">화장품·건강식품·생필품 정품</div><div class="sub kh">សម្រស់·សុខភាព·ផ្សេងៗ ១០០% ពិតប្រាកដ</div></div>
+    <div class="card gl"><div class="big w">11.4×</div><div class="lbl en">LTV / CAC Ratio</div><div class="lbl ko">LTV / CAC 효율</div><div class="lbl kh">សមាមាត្រ LTV / CAC</div><div class="sub en">3.8× above venture benchmark of 3.0×</div><div class="sub ko">벤처 기준선 3.0×의 3.8배 초과</div><div class="sub kh">លើសស្តង់ដារ ៣.០× ចំនួន ៣.៨ ដង</div></div>
+  </div>
+  <div class="card navy ani d4" style="margin-top:16px">
+    <div class="en">
+      <div class="kv"><span class="k">Platform</span><span class="v">Online Home Shopping + Open Marketplace · www.kkshop.cc</span></div>
+      <div class="kv"><span class="k">Target Market</span><span class="v">Cambodia Nationwide · K-beauty segment ~800,000</span></div>
+      <div class="kv"><span class="k">Revenue Model</span><span class="v">① Direct-buy margin <strong>44.5% avg</strong> ② Seller commission <strong>~11% avg</strong></span></div>
+      <div class="kv"><span class="k">Capital Plan</span><span class="v">Phase 1 $100K launch → Phase 2 $100K within 6 months → BEP Month 11</span></div>
+    </div>
+    <div class="ko">
+      <div class="kv"><span class="k">플랫폼</span><span class="v">온라인 홈쇼핑 + 오픈마켓 이원 구조 · www.kkshop.cc</span></div>
+      <div class="kv"><span class="k">타겟 시장</span><span class="v">캄보디아 전국 · K-뷰티 관심층 약 80만명</span></div>
+      <div class="kv"><span class="k">수익 구조</span><span class="v">① 직매입 마진 <strong>평균 44.5%</strong> ② 셀러 수수료 <strong>평균 11%</strong></span></div>
+      <div class="kv"><span class="k">자금 계획</span><span class="v">1차 $100K 오픈 → 6개월 내 2차 $100K → 11개월차 BEP</span></div>
+    </div>
+    <div class="kh">
+      <div class="kv"><span class="k">វេទិកា</span><span class="v">Online Home Shopping + Open Marketplace · www.kkshop.cc</span></div>
+      <div class="kv"><span class="k">ទីផ្សារគោលដៅ</span><span class="v">ទូទាំងប្រទេសកម្ពុជា · K-beauty ~៨០ ម</span></div>
+      <div class="kv"><span class="k">គំរូចំណូល</span><span class="v">① ចំណេញដោយផ្ទាល់ <strong>44.5%</strong> ② ប្រាក់កំណើត Seller <strong>~11%</strong></span></div>
+      <div class="kv"><span class="k">គម្រោងដើមទុន</span><span class="v">ដំណាក់កាល ១ $100K → ដំណាក់កាល ២ $100K ក្នុង ៦ ខែ → BEP ខែទី ១១</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MARKET -->
+<section class="sec" id="market" data-lbl="Market">
+  <div class="tag ani"><span class="en">02 · Market Opportunity</span><span class="ko">02 · 시장 기회</span><span class="kh">០២ · ឱកាសទីផ្សារ</span></div>
+  <h2 class="ani d1"><span class="en">Cambodia Market Opportunity</span><span class="ko">캄보디아 시장 기회</span><span class="kh">ឱកាសទីផ្សារកម្ពុជា</span></h2>
+  <div class="h2bar ani d1"></div>
+  <p class="desc en ani d2">Unprecedented convergence of smartphone penetration, K-culture fever, and nationwide infrastructure — creating a first-mover advantage window that closes fast.</p>
+  <p class="desc ko ani d2">스마트폰 대중화·한류 폭발·전국 물류 인프라가 동시에 완성된 역사적 선점 기회의 창.</p>
+  <p class="desc kh ani d2">ការផ្សំគ្នានៃ Smartphone · K-culture និងហេដ្ឋារចនាសម្ព័ន្ធ — បង្កើតបង្អួចឱកាសសម្រាប់អ្នកឈ្នះដំបូង ដែលបិទបានយ៉ាងលឿន។</p>
+  <div class="g4 ani d3">
+    <div class="card bl"><div class="big w" data-count="17.9" data-suf="M">0M</div><div class="lbl en">Total Population</div><div class="lbl ko">총 인구</div><div class="sub en">70%+ under 35 — the world's most purchase-intent demographic</div><div class="sub ko">70% 이상 35세 이하 — 전 세계 최고 구매 의향 인구 구조</div></div>
+    <div class="card bl"><div class="big w">14M</div><div class="lbl en">Active Social Users (77.9%)</div><div class="lbl ko">SNS 활성 이용자 (77.9%)</div><div class="sub en">Facebook 12.9M · TikTok 10.7M · deeply rural penetration</div><div class="sub ko">Facebook 1,290만 · TikTok 1,070만 · 지방 침투율 급증</div></div>
+    <div class="card bl"><div class="big w">127% ▲</div><div class="lbl en">K-Cosmetics Import Growth YoY</div><div class="lbl ko">한국 화장품 수입 증가율</div><div class="sub en">Structural demand shift — not a trend, a permanent change</div><div class="sub ko">트렌드가 아닌 구조적 수요 전환</div></div>
+    <div class="card bl"><div class="big w">$1.78B</div><div class="lbl en">E-Commerce Market 2025</div><div class="lbl ko">이커머스 시장 규모</div><div class="sub en">2-day nationwide delivery now operational via J&T / Vireak Buntham</div><div class="sub ko">J&T·VB로 전국 2일 배송 이미 가동 중</div></div>
+  </div>
+  <div class="g3 ani d4" style="margin-top:16px">
+    <div class="card" style="border-top:3px solid rgba(190,200,234,.5);text-align:center">
+      <div class="lbl" style="color:rgba(190,200,234,.8);margin-bottom:6px">TAM · Total Market</div>
+      <div class="big w">~$600M</div>
+      <div class="sub en">Cambodia nationwide beauty, daily essentials & health annual market</div>
+      <div class="sub ko">전국 뷰티·생필품·건강식품 연간 소비재 시장</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--navy3);text-align:center">
+      <div class="lbl" style="color:#a8b8e0;margin-bottom:6px">SAM · Serviceable Market</div>
+      <div class="big">~$96M</div>
+      <div class="sub en">~800K K-beauty interested women × avg $120/year</div>
+      <div class="sub ko">전국 K-뷰티 관심 여성 ~80만 × 연평균 $120</div>
+    </div>
+    <div class="card rt" style="text-align:center">
+      <div class="lbl" style="color:var(--red2);margin-bottom:6px">SOM · Y1 Target (2.2% of SAM)</div>
+      <div class="big r">~$2.1M</div>
+      <div class="sub en">MAU 8,000 at Month 12 — conservative 2.2% penetration</div>
+      <div class="sub ko">12개월 차 MAU 8,000명 · 보수적 SAM 2.2% 점유</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SEGMENTS -->
+<section class="sec" id="segments" data-lbl="Segments">
+  <div class="tag ani"><span class="en">03 · Consumer Segments</span><span class="ko">03 · 소비자 세그먼트</span><span class="kh">០៣ · ក្រុមអ្នកប្រើប្រាស់</span></div>
+  <h2 class="ani d1"><span class="en">Two Key Consumer Segments</span><span class="ko">2대 핵심 소비자 세그먼트</span><span class="kh">ក្រុមអ្នកប្រើប្រាស់ ២ ក្រុម</span></h2>
+  <div class="h2bar ani d1"></div>
+  <p class="desc en ani d2">One platform, two markets — blended AOV of $22 USD balances margin expansion with transaction volume at scale.</p>
+  <p class="desc ko ani d2">한 플랫폼, 두 시장 — 블렌디드 AOV $22로 마진과 볼륨을 최적화하는 이원 전략.</p>
+  <p class="desc kh ani d2">វេទិកាមួយ ទីផ្សារពីរ — AOV ចំរុះ $22 USD ធ្វើតុល្យភាពចំណេញ និងបរិមាណ ដើម្បីការពង្រីក។</p>
+  <div class="g2 ani d3">
+    <div class="card dark gt">
+      <div class="lbl" style="color:var(--gold2);font-size:1rem;margin-bottom:10px">💎 Segment A — Premium Urban <span class="chip">40% Share</span></div>
+      <div class="sub en" style="margin-bottom:12px;color:#a8b8e0">Urban upper-middle class women · Phnom Penh, Siem Reap, Battambang</div>
+      <div class="sub ko" style="margin-bottom:12px;color:#a8b8e0">프놈펜·시엠립·바탐방 도시 중상류층 여성</div>
+      <div class="kv"><span class="k en">Monthly Spend</span><span class="k ko">월 소비</span><span class="v gold">$30–50 (AOV $35)</span></div>
+      <div class="kv"><span class="k en">Key Purchases</span><span class="k ko">주요 구매</span><span class="v en">Full skincare · cosmetics · health foods</span><span class="v ko">스킨케어 풀라인 · 색조 · 건강식품</span></div>
+      <div class="kv"><span class="k en">Channels</span><span class="k ko">정보 채널</span><span class="v">Instagram · TikTok · K-Drama</span></div>
+    </div>
+    <div class="card rt">
+      <div class="lbl" style="color:var(--red2);font-size:1rem;margin-bottom:10px">🌟 Segment B — Mass Provincial <span class="chip r">60% Share</span></div>
+      <div class="sub en" style="margin-bottom:12px">Young women 18–30 nationwide · factory workers, office staff</div>
+      <div class="sub ko" style="margin-bottom:12px">전국 지방 봉제공장·사무직 젊은 여성 (18~30세)</div>
+      <div class="kv"><span class="k en">Monthly Spend</span><span class="k ko">월 소비</span><span class="v" style="color:var(--red2)">$10–15 (AOV ~$12)</span></div>
+      <div class="kv"><span class="k en">Key Purchases</span><span class="k ko">주요 구매</span><span class="v en">Basic toner + lotion (1–2 items)</span><span class="v ko">토너·로션 기초 스킨케어 1~2종</span></div>
+      <div class="kv"><span class="k en">Channels</span><span class="k ko">정보 채널</span><span class="v">Facebook · TikTok · Referrals</span></div>
+    </div>
+  </div>
+  <div class="warn ani d4" style="margin-top:14px">
+    💡 <strong class="en">Blended AOV = 40%×$35 + 60%×$12 = $22 USD</strong><strong class="ko">블렌디드 AOV = 40%×$35 + 60%×$12 = $22 USD</strong>
+    <span class="en"> · Factory minimum wage $208/mo (2025) makes $10–15 K-beauty spend fully accessible for Segment B.</span>
+    <span class="ko"> · 봉제공장 최저 월급 $208 기준에서도 $10~15 K-뷰티 구매 충분히 가능.</span>
+  </div>
+</section>
+
+<!-- 5. PAIN POINTS -->
+<section class="sec" id="painpoints" data-lbl="Pain Points">
+  <div class="tag ani"><span class="en">04 · Pain Points & Solutions</span><span class="ko">04 · 불만 사항 & 솔루션</span><span class="kh">០៤ · បញ្ហា & ដំណោះស្រាយ</span></div>
+  <h2 class="ani d1"><span class="en">Consumer Pain Points → KK Shop Solutions</span><span class="ko">소비자 불만 → KK Shop 해결책</span><span class="kh">បញ្ហារបស់អ្នកប្រើប្រាស់ → ដំណោះស្រាយ KK Shop</span></h2>
+  <div class="h2bar ani d1"></div>
+  <div class="pain-grid ani d2">
+    <div class="pain-card">
+      <div class="pain-side"><div class="pain-title r">🚨 <span class="en">Counterfeit Fear</span><span class="ko">위조품 불안</span></div><div class="pain-text en">40%+ consumers report fake product experiences. Barcode-replicated fakes surge — 23,494 cases seized globally (2024).</div><div class="pain-text ko">이용자 40%+ 위조품 피해. 바코드까지 복제한 가짜 2024년 전 세계 23,494건 적발.</div></div>
+      <div class="pain-divider"></div>
+      <div class="pain-side"><div class="pain-title g">✅ <span class="en">100% Authenticity</span><span class="ko">100% 정품 보증</span></div><div class="pain-text en">Korean supplier direct sourcing + batch QR tracking + full refund if fake.</div><div class="pain-text ko">한국 공급사 직소싱 + 배치 QR 추적 + 가짜이면 전액 환불.</div></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-side"><div class="pain-title r">💸 <span class="en">"DM for Price" Opacity</span><span class="ko">가격 불투명 'DM 문의'</span></div><div class="pain-text en">Facebook sellers hide prices — "Message for price." Zero comparison possible, forced negotiation.</div><div class="pain-text ko">Facebook 판매자 가격 비공개 → DM 흥정 강요. 소비자 가격 비교 완전 불가.</div></div>
+      <div class="pain-divider"></div>
+      <div class="pain-side"><div class="pain-title g">✅ <span class="en">Full Price Transparency</span><span class="ko">완전 공개 가격제</span></div><div class="pain-text en">All products priced publicly on kkshop.cc — fixed pricing, no bargaining, advance promotions.</div><div class="pain-text ko">kkshop.cc에서 모든 상품 가격 공개. 정가제·흥정 없음·프로모션 사전 공지.</div></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-side"><div class="pain-title r">🔄 <span class="en">No Returns/Exchanges</span><span class="ko">환불·교환 불가</span></div><div class="pain-text en">After SNS purchase, defective items result in seller silence — zero consumer protection.</div><div class="pain-text ko">SNS 구매 후 하자 발생 시 판매자 연락 두절 — 소비자 보호 장치 전무.</div></div>
+      <div class="pain-divider"></div>
+      <div class="pain-side"><div class="pain-title g">✅ <span class="en">7-Day Return Guarantee</span><span class="ko">7일 반품 보장</span></div><div class="pain-text en">Unconditional 7-day returns · Phnom Penh local warehouse + provincial expansion · Refund within 3 business days.</div><div class="pain-text ko">7일 이내 무조건 반품 · 프놈펜 로컬 창고 → 지방 확장 예정 · 3영업일 내 환불.</div></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-side"><div class="pain-title r">📦 <span class="en">Provincial Delivery Chaos</span><span class="ko">지방 배송 불가·지연</span></div><div class="pain-text en">1–2 week waits, frequent loss/damage, no-return policy outside Phnom Penh.</div><div class="pain-text ko">1~2주 대기, 분실·파손 빈번, 프놈펜 외 환불 전면 불가 구조.</div></div>
+      <div class="pain-divider"></div>
+      <div class="pain-side"><div class="pain-title g">✅ <span class="en">Nationwide 2-Day Delivery</span><span class="ko">전국 2일 배송</span></div><div class="pain-text en">J&T + Vireak Buntham partnership · Nationwide 2-day delivery · Real-time tracking link.</div><div class="pain-text ko">J&T·VB 파트너십 · 전국 주요 도시 2일 · 실시간 배송 추적 링크.</div></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-side"><div class="pain-title r">🗣️ <span class="en">No Khmer Language Info</span><span class="ko">캄보디아어 정보 없음</span></div><div class="pain-text en">Korean products only in Korean/English — usage, ingredients, skin type guide unavailable in Khmer.</div><div class="pain-text ko">한국 제품 설명이 한국어·영어만 — 피부타입 사용법·성분 크메르어 안내 없음.</div></div>
+      <div class="pain-divider"></div>
+      <div class="pain-side"><div class="pain-title g">✅ <span class="en">Full Khmer Language</span><span class="ko">크메르어 완전 지원</span></div><div class="pain-text en">All products with Khmer descriptions · Cambodian skin tone guides · Khmer-language customer service.</div><div class="pain-text ko">전 상품 크메르어 설명 · 피부톤별 추천 가이드 · 크메르어 고객센터.</div></div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-side"><div class="pain-title r">🎨 <span class="en">Wrong Skin Recommendations</span><span class="ko">내 피부에 안 맞음</span></div><div class="pain-text en">Korean beauty marketed for light skin — no tropical climate or darker skin tone recommendations.</div><div class="pain-text ko">한국 뷰티는 밝은 피부 위주 — 열대 기후·어두운 피부톤 추천 없음.</div></div>
+      <div class="pain-divider"></div>
+      <div class="pain-side"><div class="pain-title g">✅ <span class="en">Cambodia-Tailored Curation</span><span class="ko">캄보디아 맞춤 큐레이션</span></div><div class="pain-text en">MD selection optimized for tropical climate & Cambodian skin tones · SPF-priority · Skin concern matching.</div><div class="pain-text ko">열대 기후·캄보디아 피부톤 최적화 MD 선정 · 자외선 차단 우선 · 피부 고민별 추천.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SOLUTION -->
+<section class="sec" id="solution" data-lbl="Solution">
+  <div class="tag ani"><span class="en">05 · Value Proposition</span><span class="ko">05 · 핵심 가치</span><span class="kh">០៥ · គុណតម្លៃស្នូល</span></div>
+  <h2 class="ani d1"><span class="en">The KK Shop Solution</span><span class="ko">KK Shop 솔루션</span><span class="kh">ដំណោះស្រាយ KK Shop</span></h2>
+  <div class="h2bar ani d1"></div>
+  <p class="desc en ani d2">www.kkshop.cc — Cambodia's dedicated Korean-products online shopping platform with four structural advantages competitors cannot replicate.</p>
+  <p class="desc ko ani d2">www.kkshop.cc — 경쟁사가 복제할 수 없는 4개 구조적 강점을 가진 캄보디아 한국 상품 전문 쇼핑 플랫폼.</p>
+  <p class="desc kh ani d2">www.kkshop.cc — វេទិកា E-Commerce ឧទ្ទិសទំនិញកូរ៉េ ជាមួយ ៤ លក្ខណៈពិសេស ដែលដៃគូប្រកួតប្រជែងមិនអាចចម្លងបាន។</p>
+  <div class="g2 ani d3">
+    <div class="card dark gt"><div style="width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;margin-bottom:10px">01</div><div class="lbl en">Korean Direct Import</div><div class="lbl ko">한국 직소싱 보장</div><div class="sub en" style="margin-top:6px">Sourced directly from Korean suppliers — 100% authentic products guaranteed. No middlemen, no fakes.</div><div class="sub ko" style="margin-top:6px">국내 공급사에서 직접 매입, 100% 한국산 정품 보증. 중간상 없음, 가짜 없음.</div></div>
+    <div class="card dark gt"><div style="width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;margin-bottom:10px">02</div><div class="lbl en">Expert Value Curation</div><div class="lbl ko">전문 가성비 큐레이션</div><div class="sub en" style="margin-top:6px">Expert MD selects only genuine best-value Korean staples — 80 SKUs direct import, climate-optimized.</div><div class="sub ko" style="margin-top:6px">전문 MD가 한국인이 실제 쓰는 가성비 상품만 엄선 — 80종 직매입, 열대 기후 최적화.</div></div>
+    <div class="card dark gt"><div style="width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;margin-bottom:10px">03</div><div class="lbl en">Online Home Shopping</div><div class="lbl ko">온라인 홈쇼핑</div><div class="sub en" style="margin-top:6px">Easy smartphone ordering anytime. Nationwide delivery — 2-day to provincial cities, same-day roadmap for majors.</div><div class="sub ko" style="margin-top:6px">스마트폰으로 언제든 쉬운 주문. 전국 2일 배송 / 주요 도시 익일 배송 로드맵.</div></div>
+    <div class="card dark gt"><div style="width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;margin-bottom:10px">04</div><div class="lbl en">Open Marketplace</div><div class="lbl ko">오픈마켓 확장</div><div class="sub en" style="margin-top:6px">Seller onboarding expands product range. Network effects compound platform growth exponentially.</div><div class="sub ko" style="margin-top:6px">셀러 입점으로 상품 다양성 확보, 네트워크 효과로 플랫폼 성장 가속.</div></div>
+  </div>
+</section>
+
+<!-- 7. COMPETITION -->
+<section class="sec" id="competition" data-lbl="Competition">
+  <div class="tag ani"><span class="en">06 · Competitive Moat</span><span class="ko">06 · 경쟁 분석</span><span class="kh">០៦ · ការវិភាគប្រកួតប្រជែង</span></div>
+  <h2 class="ani d1"><span class="en">Competitive Positioning</span><span class="ko">경쟁 포지셔닝</span><span class="kh">ទីតាំងប្រកួតប្រជែង</span></h2>
+  <div class="h2bar ani d1"></div>
+  <p class="desc en ani d2">KK Shop occupies an exclusive sweet spot no competitor can match: Korean specialization + authenticity guarantee + fair pricing — simultaneously.</p>
+  <p class="desc ko ani d2">어떤 경쟁사도 동시에 달성할 수 없는 독점 포지션: 한국 전문 + 정품 보증 + 합리적 가격.</p>
+  <p class="desc kh ani d2">KK Shop ស្ថិតក្នុងទីតាំងពិសេស ដែលគ្មានដៃគូប្រកួតប្រជែងណាអាចចូលដល់ — ជំនាញកូរ៉េ + ការធានាពិតប្រាកដ + តម្លៃសមរម្យ — ក្នុងពេលតែមួយ។</p>
+  <div class="g2 ani d3">
+    <div>
+      <div class="pos-matrix" style="margin-bottom:10px">
+        <div class="pos-q"><span class="en">Low auth · Korea-specialist</span><span class="ko">신뢰 낮음 · 한국 전문</span></div>
+        <div class="pos-q">
+          <div class="pos-badge" style="top:25%;right:12%">
+            <div class="pos-circle" style="background:var(--red);color:#fff">KK</div>
+            <div class="pos-name" style="color:var(--red)">KK Shop</div>
+          </div>
+        </div>
+        <div class="pos-q">
+          <div class="pos-badge" style="top:20%;left:18%"><div class="pos-circle" style="background:#1877F2;color:#fff;font-size:.65rem">FB</div><div class="pos-name">FB Sellers</div></div>
+          <div class="pos-badge" style="top:55%;left:48%"><div class="pos-circle" style="background:#000;color:#fff;font-size:.65rem">TT</div><div class="pos-name" style="color:rgba(255,255,255,.7)">TikTok</div></div>
+        </div>
+        <div class="pos-q">
+          <div class="pos-badge" style="top:22%;left:25%"><div class="pos-circle" style="background:#6366F1;color:#fff;font-size:.65rem">Sp</div><div class="pos-name">Shopee</div></div>
+          <div class="pos-badge" style="bottom:18%;right:12%"><div class="pos-circle" style="background:#64748b;color:#fff;font-size:.55rem" class="en">DFS</div><div class="pos-name" style="color:rgba(255,255,255,.5)" class="en">Dept Store</div><div class="pos-name" style="color:rgba(255,255,255,.5)" class="ko">백화점</div></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--slate2);padding:0 4px">
+        <span class="en">← Low Specialization</span><span class="ko">← 한국 상품 비전문</span>
+        <span class="en">Korean Specialist →</span><span class="ko">한국 상품 전문 →</span>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="comp-tbl">
+        <thead><tr>
+          <th class="en">Feature</th><th class="ko">비교 항목</th>
+          <th class="kk">KK Shop ★</th>
+          <th class="en">Shopee KH</th><th class="ko">Shopee KH</th>
+          <th class="en">FB Sellers</th><th class="ko">FB 셀러</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="lbl2 en">Korean Specialization</td><td class="lbl2 ko">한국 상품 전문화</td><td class="kk">⭐⭐⭐</td><td class="en">☆☆</td><td class="ko">☆☆</td><td class="en">★★☆</td><td class="ko">★★☆</td></tr>
+          <tr><td class="lbl2 en">Authenticity Guarantee</td><td class="lbl2 ko">정품 보증</td><td class="kk">100% Direct</td><td class="en">Mixed</td><td class="ko">혼재</td><td class="en">Unverified</td><td class="ko">불확실</td></tr>
+          <tr><td class="lbl2 en">Price Competitiveness</td><td class="lbl2 ko">가격 경쟁력</td><td class="kk">Korea Direct</td><td class="en">+Broker Margin</td><td class="ko">중간마진</td><td class="en">Opaque</td><td class="ko">불투명</td></tr>
+          <tr><td class="lbl2 en">Return Policy</td><td class="lbl2 ko">반품 제도</td><td class="kk">7-Day Guarantee</td><td class="en">Limited</td><td class="ko">제한적</td><td class="en">None</td><td class="ko">없음</td></tr>
+          <tr><td class="lbl2 en">Province Delivery</td><td class="lbl2 ko">지방 배송</td><td class="kk">2-Day Nationwide</td><td class="en">Variable</td><td class="ko">들쭉날쭉</td><td class="en">1–2 Weeks</td><td class="ko">1~2주</td></tr>
+          <tr><td class="lbl2 en">Khmer Language</td><td class="lbl2 ko">크메르어 지원</td><td class="kk">Full Support</td><td class="en">Partial</td><td class="ko">일부</td><td class="en">None</td><td class="ko">없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="infobar ani d4">
+    <strong class="en">📌 The Gap KK Shop Fills:</strong><strong class="ko">📌 KK Shop이 채우는 공백:</strong>
+    <span class="en"> Shopee = general, not K-specialist · Facebook = no authenticity · Dept Stores = 3–5× price barrier → <strong>Authentic Korean + fair price + proxy buying = KK Shop's monopoly position</strong></span>
+    <span class="ko"> Shopee = 종합 마켓 → 비전문 · Facebook = 정품 불확실 · 백화점 = 3~5배 가격 장벽 → <strong>정품 한국 상품 + 합리적 가격 + 구매대행 = KK Shop의 독점 포지션</strong></span>
+  </div>
+</section>
+
+<!-- 8. BIZ MODEL -->
+<section class="sec" id="bizmodel" data-lbl="Biz Model">
+  <div class="tag ani"><span class="en">07 · Revenue Structure</span><span class="ko">07 · 수익 구조</span><span class="kh">០៧ · គំរូចំណូល</span></div>
+  <h2 class="ani d1"><span class="en">Business Model & Revenue</span><span class="ko">비즈니스 모델 & 수익 구조</span><span class="kh">គំរូអាជីវកម្ម & ចំណូល</span></h2>
+  <div class="h2bar ani d1"></div>
+  <p class="desc en ani d2">Dual-engine monetization: high-margin direct wholesale (70% of GMV) plus zero-risk marketplace commissions (30% of GMV).</p>
+  <p class="desc ko ani d2">투 엔진 수익 구조: 고마진 직매입 도매 (GMV의 70%) + 리스크 제로 셀러 수수료 (GMV의 30%).</p>
+  <p class="desc kh ani d2">ម៉ាស៊ីន ២ ប្រភេទ — ចំណេញ Direct (GMV ៧០%) + ប្រាក់កំណើត Seller (GMV ៣០%) ដោយគ្មានហានិភ័យ។</p>
+  <div class="g2 ani d3">
+    <div class="card dark">
+      <div class="lbl" style="color:var(--gold2);font-size:.95rem;margin-bottom:10px">① <span class="en">Direct-Buy Margin — 35~50% by Category</span><span class="ko">직매입 마진 — 카테고리별 35~50%</span></div>
+      <div class="sub" style="margin-bottom:12px"><span class="en">Direct : Seller GMV split = 70:30 · Blended avg <strong style="color:var(--gold2)">44.5%</strong></span><span class="ko">직매입:셀러 = 70:30 · 블렌디드 평균 <strong style="color:var(--gold2)">44.5%</strong></span></div>
+      <table class="tier-tbl">
+        <thead><tr><th class="en">Category</th><th class="ko">카테고리</th><th style="text-align:center">SKUs</th><th style="text-align:right" class="en">Margin</th><th style="text-align:right" class="ko">마진율</th></tr></thead>
+        <tbody>
+          <tr><td class="en" style="color:#fff">Skincare (toner · essence · cream)</td><td class="ko" style="color:#fff">스킨케어 (토너·에센스·크림)</td><td style="text-align:center;color:var(--slate)">20</td><td class="rate">48–50%</td></tr>
+          <tr><td class="en" style="color:#fff">Color cosmetics · sunscreen</td><td class="ko" style="color:#fff">색조·메이크업·선크림</td><td style="text-align:center;color:var(--slate)">10</td><td class="rate">42–45%</td></tr>
+          <tr><td class="en" style="color:#fff">Health foods (collagen · ginseng)</td><td class="ko" style="color:#fff">건강식품 (콜라겐·홍삼·유산균)</td><td style="text-align:center;color:var(--slate)">20</td><td class="rate">48–52%</td></tr>
+          <tr><td class="en" style="color:#fff">Daily essentials — premium</td><td class="ko" style="color:#fff">생필품 프리미엄 (샴푸·바디워시)</td><td style="text-align:center;color:var(--slate)">15</td><td class="rate">38–42%</td></tr>
+          <tr><td class="en" style="color:#fff">Daily essentials — commodity</td><td class="ko" style="color:#fff">생필품 일반 (세제·위생용품)</td><td style="text-align:center;color:var(--slate)">15</td><td class="rate">33–37%</td></tr>
+          <tr class="tot"><td class="en">Blended Average</td><td class="ko">블렌디드 평균</td><td style="text-align:center">80</td><td style="text-align:right">44.5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="lbl" style="color:var(--red2);font-size:.95rem;margin-bottom:10px">② <span class="en">Seller Commission — 8~15% by Category</span><span class="ko">셀러 수수료 — 카테고리별 8~15%</span></div>
+      <div class="sub" style="margin-bottom:12px"><span class="en">Seller GMV share 30% · Blended avg <strong style="color:var(--red2)">~11%</strong></span><span class="ko">셀러 GMV 비중 30% · 블렌디드 평균 <strong style="color:var(--red2)">약 11%</strong></span></div>
+      <table class="tier-tbl">
+        <thead><tr><th class="en">Category</th><th class="ko">카테고리</th><th style="text-align:right" class="en">Commission</th><th style="text-align:right" class="ko">수수료율</th></tr></thead>
+        <tbody>
+          <tr><td class="en" style="color:#fff">Beauty & Skincare</td><td class="ko" style="color:#fff">화장품·스킨케어</td><td class="rate">13–15%</td></tr>
+          <tr><td class="en" style="color:#fff">Health Foods & Inners</td><td class="ko" style="color:#fff">건강식품·이너뷰티</td><td class="rate">10–12%</td></tr>
+          <tr><td class="en" style="color:#fff">Daily Essentials</td><td class="ko" style="color:#fff">생필품·일상소모품</td><td class="rate">8–10%</td></tr>
+          <tr><td class="en" style="color:#fff">New Sellers (first 3 months)</td><td class="ko" style="color:#fff">신규 셀러 (첫 3개월)</td><td class="rate">8% flat</td></tr>
+          <tr class="tot"><td class="en">Blended Average</td><td class="ko">블렌디드 평균</td><td style="text-align:right">~11%</td></tr>
+        </tbody>
+      </table>
+      <div class="infobar" style="margin-top:12px;font-size:.75rem">
+        <span class="en">PG fees (~2.5% GMV) & last-mile delivery embedded in margin rates</span>
+        <span class="ko">PG사 수수료(~2.5%) 및 배송비 마진율에 포함 반영</span>
+      </div>
+    </div>
+  </div>
+  <div class="infobar ani d4" style="margin-top:14px">
+    <strong class="en">GP Formula: GMV × (70%×44.5% + 30%×11%) = GMV × <span style="color:var(--gold2)">34.45%</span> &nbsp;|&nbsp; BEP GMV: $10,500 ÷ 0.3445 = <span style="color:var(--gold2)">~$30,480/month</span></strong>
+    <strong class="ko">GP 공식: GMV × (70%×44.5% + 30%×11%) = GMV × <span style="color:var(--gold2)">34.45%</span> &nbsp;|&nbsp; BEP GMV: $10,500 ÷ 0.3445 = <span style="color:var(--gold2)">월 ~$30,480</span></strong>
+  </div>
+</section>
+
+<!-- 9. 12-MONTH P&L -->
+<section class="sec" id="pl" data-lbl="P&amp;L">
+  <div class="tag ani"><span class="en">08 · Year 1 Projection</span><span class="ko">08 · 1년 차 손익</span><span class="kh">០៨ · ការព្យាករណ៍ ១ ឆ្នាំ</span></div>
+  <h2 class="ani d1"><span class="en">12-Month P&L Simulation</span><span class="ko">12개월 손익 시뮬레이션</span><span class="kh">ការក្លែងធ្វើ P&L ១២ ខែ</span></h2>
+  <div class="h2bar ani d1"></div>
+  <p class="desc en ani d2">Zero-revenue build phase M1–M4 → active sales launch M5 → net profitability achieved Month 11. GP Rate: 34.45%.</p>
+  <p class="desc ko ani d2">M1~M4 구축기 (매출 $0) → M5 판매 개시 → M11 흑자 전환. GP율 34.45%.</p>
+  <p class="desc kh ani d2">ដំណាក់កាលសាងសង់ M1–M4 (ចំណូល $0) → ចាប់ផ្ដើមលក់ M5 → ចំណេញ M11 · GP Rate: 34.45%</p>
+  <div class="warn ani d2" style="margin-bottom:14px"><span class="en">⚠️ Months 1–4: Platform build — zero revenue, fixed costs ($10,500/mo) only.</span><span class="ko">⚠️ M1~M4: 플랫폼 개발 기간 — 매출 $0, 고정비 $10,500/월만 발생.</span></div>
+  <div class="tbl-wrap ani d3">
+    <table>
+      <thead><tr>
+        <th class="en">Item</th><th class="ko">구분</th>
+        <th class="build">M1</th><th class="build">M2</th><th class="build">M3</th><th class="build">M4</th>
+        <th>M5</th><th>M6</th><th>M7</th><th>M8</th><th>M9</th><th>M10</th><th style="color:var(--gold2)">M11★</th><th>M12</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="lbl2 en">MAU</td><td class="lbl2 ko">MAU</td><td class="mu">—</td><td class="mu">—</td><td class="mu">—</td><td class="mu">—</td><td>500</td><td>1,000</td><td>1,600</td><td>2,400</td><td>3,500</td><td>4,700</td><td style="color:#fff;font-weight:700">6,000</td><td>8,000</td></tr>
+        <tr><td class="lbl2 en">Buyers</td><td class="lbl2 ko">구매자</td><td class="mu">—</td><td class="mu">—</td><td class="mu">—</td><td class="mu">—</td><td>125</td><td>250</td><td>400</td><td>600</td><td>875</td><td>1,175</td><td style="color:#fff;font-weight:700">1,500</td><td>2,000</td></tr>
+        <tr><td class="lbl2 en">GMV ($)</td><td class="lbl2 ko">GMV ($)</td><td class="mu">$0</td><td class="mu">$0</td><td class="mu">$0</td><td class="mu">$0</td><td>$2,750</td><td>$5,500</td><td>$8,800</td><td>$13,200</td><td>$19,250</td><td>$25,850</td><td class="hi">$33,000</td><td class="hi">$44,000</td></tr>
+        <tr><td class="lbl2 en">Gross Profit</td><td class="lbl2 ko">총이익</td><td class="mu">$0</td><td class="mu">$0</td><td class="mu">$0</td><td class="mu">$0</td><td>$947</td><td>$1,895</td><td>$3,032</td><td>$4,547</td><td>$6,629</td><td>$8,905</td><td class="hi">$11,369</td><td class="hi">$15,158</td></tr>
+        <tr><td class="lbl2 en">Fixed Cost</td><td class="lbl2 ko">고정비</td><td>$10,500</td><td>$10,500</td><td>$10,500</td><td>$10,500</td><td>$10,500</td><td>$10,500</td><td>$10,500</td><td>$10,500</td><td>$10,500</td><td>$10,500</td><td>$10,500</td><td>$10,500</td></tr>
+        <tr><td class="lbl2 en">Net Profit</td><td class="lbl2 ko">순이익</td><td class="neg">-$10,500</td><td class="neg">-$10,500</td><td class="neg">-$10,500</td><td class="neg">-$10,500</td><td class="neg">-$9,553</td><td class="neg">-$8,605</td><td class="neg">-$7,468</td><td class="neg">-$5,953</td><td class="neg">-$3,871</td><td class="neg">-$1,595</td><td class="pos">+$869 ★</td><td class="pos">+$4,658</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="infobar ani d4">
+    <strong class="en">✅ BEP Month 11: MAU 6,000 · Buyers 1,500 · AOV $22 · GP $11,369 &gt; Fixed $10,500 → First profitable month!</strong>
+    <strong class="ko">✅ BEP 11개월차: MAU 6,000 · 구매자 1,500 · AOV $22 · GP $11,369 &gt; 고정비 $10,500 → 첫 흑자 달성!</strong>
+  </div>
+</section>
+
+<!-- 10. YEAR 2 -->
+<section class="sec" id="y2" data-lbl="Year 2">
+  <div class="tag ani"><span class="en">09 · Year 2 Growth</span><span class="ko">09 · 2년 차 성장</span><span class="kh">០៩ · កំណើន ២ ឆ្នាំ</span></div>
+  <h2 class="ani d1"><span class="en">Year 2 Scale-Up Projections</span><span class="ko">2년 차 대규모 확장 전망</span><span class="kh">ការព្យាករណ៍ការពង្រីកឆ្នាំ ២</span></h2>
+  <div class="h2bar ani d1"></div>
+  <div class="g3 ani d2" style="margin-bottom:16px">
+    <div class="card gt"><div class="big w" data-count="30000" data-suf="">0</div><div class="lbl en">Month 24 MAU Target</div><div class="lbl ko">M24 MAU 목표</div><div class="sub en">Network effect + expanded merchant base</div><div class="sub ko">네트워크 효과 + 셀러 다각화</div></div>
+    <div class="card gt"><div class="big">~$1.35M</div><div class="lbl en">Year 2 Annual GMV</div><div class="lbl ko">Y2 연간 총 거래액</div><div class="sub en">Stable blended AOV over 30K MAU</div><div class="sub ko">3만 MAU 기반 안정적 블렌디드 AOV</div></div>
+    <div class="card gt" style="border-top-color:var(--green2)"><div class="big g">~$308K</div><div class="lbl en">Year 2 Net Annual Profit</div><div class="lbl ko">Y2 연간 순이익</div><div class="sub en">After $13K/mo fixed costs (team expansion)</div><div class="sub ko">고정비 $13K/월 상향 반영 후에도 달성</div></div>
+  </div>
+  <div class="tbl-wrap ani d3">
+    <table>
+      <thead><tr><th class="en">Item</th><th class="ko">구분</th><th>Y2 Q1 (M13–15)</th><th>Y2 Q2 (M16–18)</th><th>Y2 Q3 (M19–21)</th><th>Y2 Q4 (M22–24)</th><th style="color:var(--gold2)">Y2 Total</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl2 en">End-Period MAU</td><td class="lbl2 ko">분기말 MAU</td><td>12,500</td><td>19,500</td><td>27,000</td><td>30,000</td><td>—</td></tr>
+        <tr><td class="lbl2 en">End-Period Buyers</td><td class="lbl2 ko">분기말 구매자</td><td>3,125</td><td>4,875</td><td>6,750</td><td>7,500</td><td>—</td></tr>
+        <tr><td class="lbl2 en">Quarterly GMV</td><td class="lbl2 ko">분기 GMV</td><td class="hi">$176K</td><td class="hi">$280K</td><td class="hi">$404K</td><td class="hi">$484K</td><td class="pos">$1,344K</td></tr>
+        <tr><td class="lbl2 en">Quarterly Net Profit</td><td class="lbl2 ko">분기 순이익</td><td class="pos">$22K</td><td class="pos">$58K</td><td class="pos">$100K</td><td class="pos">$128K</td><td class="pos" style="font-size:.95rem">$308K</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn ani d4" style="margin-top:14px"><span class="en">📌 Y2 fixed costs: $13,000/month (+1 staff $1,500 + marketing expansion $1,000) | GP Rate 34.45% applied</span><span class="ko">📌 Y2 고정비 $13,000/월 (직원 1명 추가 $1,500 + 마케팅 확대 $1,000) | GP율 34.45% 적용</span></div>
+</section>
+
+<!-- 11. FUNDING -->
+<section class="sec" id="funding" data-lbl="Funding">
+  <div class="tag ani"><span class="en">10 · Capital Deployment</span><span class="ko">10 · 자금 조달</span><span class="kh">១០ · ការប្រើប្រាស់ដើមទុន</span></div>
+  <h2 class="ani d1"><span class="en">Funding Plan & Use of Proceeds</span><span class="ko">자금 계획 & 사용처</span><span class="kh">គម្រោងដើមទុន & ការប្រើប្រាស់</span></h2>
+  <div class="h2bar ani d1"></div>
+  <p class="desc en ani d2">Total $200,000 USD · 2-Phase raise — milestone-gated to maximize capital efficiency and reduce investor risk.</p>
+  <p class="desc ko ani d2">총 $200,000 · 2단계 마일스톤 연동 조달 — 자본 효율 극대화 및 투자자 리스크 최소화.</p>
+  <p class="desc kh ani d2">សរុប $200,000 USD · ការប្រមូលថវិកា ២ ដំណាក់កាល — ភ្ជាប់ Milestone ដើម្បីប្រើប្រាស់ដើមទុនមានប្រសិទ្ធភាព និងកាត់បន្ថយហានិភ័យ។</p>
+  <div class="g2 ani d3">
+    <div class="card dark gl">
+      <div class="big" style="font-size:1.6rem;margin-bottom:8px">Phase 1 — $100,000</div>
+      <div class="sub" style="margin-bottom:14px"><span class="en">Launch prep (M1–4) + first 6 months operations</span><span class="ko">오픈 준비 (M1~4) + 6개월 운영비</span></div>
+      <div class="kv"><span class="k en">Initial inventory (80 SKUs)</span><span class="k ko">초기 재고 매입 (80종)</span><span class="v gold">$30,000</span></div>
+      <div class="kv"><span class="k en">Platform dev · server · ops</span><span class="k ko">플랫폼 개발·서버·운영</span><span class="v gold">$20,000</span></div>
+      <div class="kv"><span class="k en">M1–4 fixed costs ($10.5K×4)</span><span class="k ko">M1~4 고정비 ($10,500×4)</span><span class="v gold">$42,000</span></div>
+      <div class="kv"><span class="k en">Setup costs (corp · legal)</span><span class="k ko">초기 비용 (법인·허가)</span><span class="v gold">$8,000</span></div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,rgba(212,38,79,.18),rgba(212,38,79,.08));border-color:rgba(212,38,79,.3)">
+      <div class="big r" style="font-size:1.6rem;margin-bottom:8px">Phase 2 — $100,000</div>
+      <div class="sub" style="margin-bottom:14px"><span class="en">Raise within 6 months → accelerate growth</span><span class="ko">오픈 후 6개월 내 조달 → 성장 가속</span></div>
+      <div class="kv"><span class="k en">Additional inventory (SKU expansion)</span><span class="k ko">추가 재고 확충 (SKU 확장)</span><span class="v" style="color:var(--red2)">$40,000</span></div>
+      <div class="kv"><span class="k en">Marketing & influencer scale-up</span><span class="k ko">마케팅·인플루언서 강화</span><span class="v" style="color:var(--red2)">$25,000</span></div>
+      <div class="kv"><span class="k en">Logistics & warehouse system</span><span class="k ko">물류·창고 시스템 투자</span><span class="v" style="color:var(--red2)">$20,000</span></div>
+      <div class="kv"><span class="k en">Operating buffer & contingency</span><span class="k ko">운영 버퍼 및 예비비</span><span class="v" style="color:var(--red2)">$15,000</span></div>
+    </div>
+  </div>
+  <!-- Fixed cost breakdown -->
+  <div class="card ani d4" style="margin-top:16px">
+    <div class="lbl" style="margin-bottom:12px"><span class="en">Monthly Fixed Cost Structure — $10,500/month total</span><span class="ko">월 고정비 구조 — 총 $10,500/월</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+      <div style="text-align:center;padding:12px;background:rgba(255,255,255,.04);border-radius:10px"><div style="font-size:1.2rem;font-weight:800;color:var(--gold2)">$5,000</div><div style="font-size:.72rem;color:var(--slate);margin-top:3px"><span class="en">CEO/Director Salary</span><span class="ko">대표 급여</span></div></div>
+      <div style="text-align:center;padding:12px;background:rgba(255,255,255,.04);border-radius:10px"><div style="font-size:1.2rem;font-weight:800;color:var(--gold2)">$2,000</div><div style="font-size:.72rem;color:var(--slate);margin-top:3px"><span class="en">Marketing & Influencers</span><span class="ko">광고·인플루언서</span></div></div>
+      <div style="text-align:center;padding:12px;background:rgba(255,255,255,.04);border-radius:10px"><div style="font-size:1.2rem;font-weight:800;color:var(--gold2)">$1,000</div><div style="font-size:.72rem;color:var(--slate);margin-top:3px"><span class="en">2 Staff Salaries</span><span class="ko">직원 2명 급여</span></div></div>
+      <div style="text-align:center;padding:12px;background:rgba(255,255,255,.04);border-radius:10px"><div style="font-size:1.2rem;font-weight:800;color:var(--gold2)">$1,000</div><div style="font-size:.72rem;color:var(--slate);margin-top:3px"><span class="en">Office Rent</span><span class="ko">사무실 임대</span></div></div>
+      <div style="text-align:center;padding:12px;background:rgba(255,255,255,.04);border-radius:10px"><div style="font-size:1.2rem;font-weight:800;color:var(--gold2)">$1,000</div><div style="font-size:.72rem;color:var(--slate);margin-top:3px"><span class="en">Contingency Reserve</span><span class="ko">예비비</span></div></div>
+      <div style="text-align:center;padding:12px;background:rgba(255,255,255,.04);border-radius:10px"><div style="font-size:1.2rem;font-weight:800;color:var(--gold2)">$500</div><div style="font-size:.72rem;color:var(--slate);margin-top:3px"><span class="en">Office Utilities</span><span class="ko">사무실 운영비</span></div></div>
+    </div>
+    <div class="infobar" style="margin-top:12px">✅ <span class="en">Verified: $5,000+$2,000+$1,000+$1,000+$1,000+$500 = <strong>$10,500 USD exact</strong></span><span class="ko">합계 검증: $5,000+$2,000+$1,000+$1,000+$1,000+$500 = <strong>$10,500 USD 정확</strong></span></div>
+  </div>
+</section>
+
+<!-- 12. TEAM -->
+<section class="sec" id="team" data-lbl="Team">
+  <div class="tag ani"><span class="en">11 · Execution Capability</span><span class="ko">11 · 실행 역량</span><span class="kh">១១ · សមត្ថភាពប្រតិបត្តិ</span></div>
+  <h2 class="ani d1"><span class="en">Founder & Leadership Team</span><span class="ko">창업자 & 팀</span><span class="kh">ស្ថាបនិក & ក្រុម</span></h2>
+  <div class="h2bar ani d1"></div>
+  <p class="desc en ani d2">29-year Cambodia residency fused with Korean IT entrepreneurship at the highest level — a combination no competitor can replicate.</p>
+  <p class="desc ko ani d2">캄보디아 29년 현지 전문성 + 대한민국 IT 1세대 창업 경험의 결합 — 어떤 경쟁자도 복제 불가.</p>
+  <p class="desc kh ani d2">បទពិសោធន៍ ២៩ ឆ្នាំ នៅកម្ពុជា + ជំនាញ IT ជំនាន់ទី ១ ពីកូរ៉េ — ការផ្សំដែលគ្មានដៃគូណាអាចចម្លង។</p>
+  <div class="card gl ani d3" style="margin-bottom:16px;padding:28px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap">
+      <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--blue));display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0">👔</div>
+      <div><div class="lbl" style="font-size:1.05rem;margin-bottom:3px"><span class="en">Founder & CEO — KK Shop Co., Ltd.</span><span class="ko">창업자 & 대표 — KK Shop Co., Ltd.</span></div><div class="sub">Phnom Penh, Cambodia</div></div>
+    </div>
+    <div class="g2">
+      <div>
+        <div class="sub" style="color:var(--gold2);font-weight:700;margin-bottom:10px" class="en">Core Credentials</div>
+        <div class="sub" style="color:var(--gold2);font-weight:700;margin-bottom:10px" class="ko">핵심 역량</div>
+        <ul style="list-style:none">
+          <li class="en" style="padding-left:18px;position:relative;font-size:.82rem;color:var(--slate);margin-bottom:10px;line-height:1.55"><span style="position:absolute;left:0;color:var(--gold)">◆</span><strong style="color:#fff">Korean IT Pioneer:</strong> Early e-commerce, intranet & home-shopping platform architect — Korea's first generation digital builder.</li>
+          <li class="en" style="padding-left:18px;position:relative;font-size:.82rem;color:var(--slate);margin-bottom:10px;line-height:1.55"><span style="position:absolute;left:0;color:var(--gold)">◆</span><strong style="color:#fff">29-Year Cambodia Expert:</strong> Elite resident consultant with absolute domain authority on local market, regulation & culture.</li>
+          <li class="en" style="padding-left:18px;position:relative;font-size:.82rem;color:var(--slate);margin-bottom:10px;line-height:1.55"><span style="position:absolute;left:0;color:var(--gold)">◆</span><strong style="color:#fff">Locked-In Supply Chain:</strong> Direct contracts with Korean outlets & manufacturers — all broker overhead eliminated.</li>
+          <li class="en" style="padding-left:18px;position:relative;font-size:.82rem;color:var(--slate);line-height:1.55"><span style="position:absolute;left:0;color:var(--gold)">◆</span><strong style="color:#fff">Top-Tier Local Network:</strong> Direct partnerships with Cambodia's key opinion leaders in business & distribution.</li>
+          <li class="ko" style="padding-left:18px;position:relative;font-size:.82rem;color:var(--slate);margin-bottom:10px;line-height:1.55"><span style="position:absolute;left:0;color:var(--gold)">◆</span><strong style="color:#fff">대한민국 IT 1세대:</strong> 인트라넷·홈쇼핑·이커머스 초기 플랫폼 기획·운영 경험 보유.</li>
+          <li class="ko" style="padding-left:18px;position:relative;font-size:.82rem;color:var(--slate);margin-bottom:10px;line-height:1.55"><span style="position:absolute;left:0;color:var(--gold)">◆</span><strong style="color:#fff">캄보디아 29년 전문가:</strong> 현지 법률·문화·비즈니스 관행에 완벽히 정통한 베테랑 컨설턴트.</li>
+          <li class="ko" style="padding-left:18px;position:relative;font-size:.82rem;color:var(--slate);margin-bottom:10px;line-height:1.55"><span style="position:absolute;left:0;color:var(--gold)">◆</span><strong style="color:#fff">한국 직소싱 확정:</strong> 제조사·아울렛 총판 직거래 유통 밸류체인 완비. 중간 마진 완전 제거.</li>
+          <li class="ko" style="padding-left:18px;position:relative;font-size:.82rem;color:var(--slate);line-height:1.55"><span style="position:absolute;left:0;color:var(--gold)">◆</span><strong style="color:#fff">현지 탑티어 네트워크:</strong> 정재계·유통 오피니언 리더 직접 파트너십 채널 가동 중.</li>
+        </ul>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;align-content:start">
+        <div style="padding:14px;background:rgba(255,255,255,.04);border-radius:10px;text-align:center"><div class="big" style="font-size:1.5rem">29</div><div class="sub"><span class="en">Years in Cambodia</span><span class="ko">캄보디아 거주 연수</span></div></div>
+        <div style="padding:14px;background:rgba(255,255,255,.04);border-radius:10px;text-align:center"><div class="big" style="font-size:1.5rem">Gen 1</div><div class="sub"><span class="en">Korean IT Pioneer</span><span class="ko">IT 1세대 창업자</span></div></div>
+        <div style="padding:14px;background:rgba(255,255,255,.04);border-radius:10px;text-align:center"><div class="big g" style="font-size:1.5rem">Direct</div><div class="sub"><span class="en">Korea Sourcing</span><span class="ko">한국 직소싱 확보</span></div></div>
+        <div style="padding:14px;background:rgba(255,255,255,.04);border-radius:10px;text-align:center"><div class="big" style="font-size:1.5rem">11.4×</div><div class="sub">LTV/CAC</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. CLOSING / CONTACT -->
+<section class="sec" id="closing" data-lbl="Invest Now">
+  <div class="tag ani"><span class="en">12 · Final Offering</span><span class="ko">12 · 투자 제안</span><span class="kh">១២ · ការផ្ដល់ជូន</span></div>
+  <h2 class="ani d1"><span class="en">Investment Terms & Contact</span><span class="ko">투자 조건 & 상담 채널</span><span class="kh">លក្ខខណ្ឌវិនិយោគ & ទំនាក់ទំនង</span></h2>
+  <div class="h2bar ani d1"></div>
+  <p class="desc en ani d2">Join us in building the future of premium K-commerce across Cambodia — a once-in-a-decade market timing window that closes fast.</p>
+  <p class="desc ko ani d2">캄보디아 프리미엄 K-커머스의 미래를 함께 만들 전략적 파트너를 모십니다. 10년에 한 번 오는 시장 타이밍 창.</p>
+  <p class="desc kh ani d2">ចូលរួមជាមួយយើង ក្នុងការកសាង K-Commerce ល្អ ក្នុងប្រទេសកម្ពុជា — បង្អួចទីផ្សារ ១ ដងក្នុង ១០ ឆ្នាំ ដែលបិទយ៉ាងលឿន។</p>
+  <div class="g2 ani d3">
+    <div class="terms">
+      <div class="lbl" style="font-size:1rem;margin-bottom:16px"><span class="en">Investment Summary</span><span class="ko">투자 조건 요약</span><span class="kh">សង្ខេបវិនិយោគ</span></div>
+      <div class="kv"><span class="k en">Total Raise</span><span class="k ko">총 유치 금액</span><span class="k kh">ទឹកប្រាក់សរុប</span><span class="v gold">$200,000 USD</span></div>
+      <div class="kv"><span class="k en">Equity Offered</span><span class="k ko">제공 지분</span><span class="k kh">ភាគហ៊ុន</span><span class="v gold">40%</span></div>
+      <div class="kv"><span class="k en">Founder Retains</span><span class="k ko">창업주 보유</span><span class="k kh">ស្ថាបនិករក្សា</span><span class="v">51% (Operating Control)</span></div>
+      <div class="kv"><span class="k en">Future Round Reserve</span><span class="k ko">추후 라운드 예비</span><span class="k kh">ទុកចោល Future Round</span><span class="v">9% (Post-BEP Pricing)</span></div>
+      <div class="kv"><span class="k en">Structure</span><span class="k ko">집행 구조</span><span class="k kh">រចនាសម្ព័ន្ធ</span><span class="v">2-Phase Milestone-Gated</span></div>
+      <div class="kv"><span class="k en">Break-Even</span><span class="k ko">흑자 전환</span><span class="k kh">ចំណុចស្មើ</span><span class="v gold">Month 11</span></div>
+      <div class="kv"><span class="k en">Y2 Annual GMV</span><span class="k ko">Y2 연간 GMV</span><span class="k kh">GMV ឆ្នាំ ២</span><span class="v gold">~$1,344,000</span></div>
+      <div class="kv"><span class="k en">Y2 Net Profit</span><span class="k ko">Y2 연간 순이익</span><span class="k kh">ចំណេញសុទ្ធ ឆ្នាំ ២</span><span class="v gold">~$308,000</span></div>
+      <div class="kv"><span class="k en">LTV / CAC</span><span class="k ko">효율 지표</span><span class="k kh">ប្រសិទ្ធភាព</span><span class="v gold">11.4× (Benchmark: 3.0×)</span></div>
+      <div class="kv"><span class="k">Platform</span><span class="v"><a href="https://www.kkshop.cc" target="_blank" style="color:var(--kkblue);text-decoration:none;font-weight:700">www.kkshop.cc ↗</a></span></div>
+      <a href="https://www.kkshop.cc" target="_blank" style="display:flex;align-items:center;gap:10px;margin-top:14px;padding:14px 20px;background:linear-gradient(135deg,#FF6600,#FF8533);border-radius:12px;text-decoration:none;color:#fff;font-weight:800;font-size:.95rem;justify-content:center;transition:.3s;box-shadow:0 6px 24px rgba(255,102,0,.35)" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 36px rgba(255,102,0,.5)'" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 24px rgba(255,102,0,.35)'">
+        <span style="font-size:1.2rem">🛍️</span>
+        <span class="en">Visit Live Platform — kkshop.cc</span>
+        <span class="ko">라이브 플랫폼 방문 — kkshop.cc</span>
+        <span class="kh">ចូលទស្សនា — kkshop.cc</span>
+        <span style="margin-left:4px;opacity:.8">↗</span>
+      </a>
+    </div>
+    <div>
+      <div class="lbl" style="margin-bottom:6px"><span class="en">Connect directly with the Founder</span><span class="ko">창업자에게 직접 연락하세요</span><span class="kh">ទំនាក់ទំនងស្ថាបនិកដោយផ្ទាល់</span></div>
+      <div class="sub" style="margin-bottom:18px"><span class="en">All inquiries answered within 24 hours. Choose your preferred channel below.</span><span class="ko">24시간 이내 답변 보장. 아래 편한 채널로 연락하세요.</span><span class="kh">រាល់សំណួរទទួលបានចម្លើយក្នុង ២៤ ម៉ោង។ ជ្រើសរើសช្លូងទំនាក់ទំនង។</span></div>
+      <div class="contact-grid">
+        <button class="cta-btn ck" onclick="kakaoClick()">
+          <div class="ci">💬</div>
+          <div class="ct"><small>KakaoTalk ID</small><strong>komy007</strong></div>
+          <span style="margin-left:auto;font-size:.7rem;opacity:.65"><span class="en">Tap to Copy →</span><span class="ko">탭하여 복사 →</span><span class="kh">ចុចចម្លង →</span></span>
+        </button>
+        <a class="cta-btn ctg" href="https://t.me/cambodiabae" target="_blank">
+          <div class="ci">✈️</div>
+          <div class="ct"><small>Telegram</small><strong>@cambodiabae</strong></div>
+          <span style="margin-left:auto;font-size:.7rem;opacity:.65"><span class="en">Direct Link →</span><span class="ko">바로 연결 →</span></span>
+        </a>
+        <a class="cta-btn cph" href="tel:+85595779873">
+          <div class="ci">📞</div>
+          <div class="ct"><small class="en">Phone / WhatsApp</small><small class="ko">전화 / 왓츠앱</small><strong>+855 95 779 873</strong></div>
+          <span style="margin-left:auto;font-size:.7rem;opacity:.65">Call →</span>
+        </a>
+        <a class="cta-btn cem" href="mailto:cambodia.bae@gmail.com">
+          <div class="ci">✉️</div>
+          <div class="ct"><small>Email</small><strong>cambodia.bae@gmail.com</strong></div>
+          <span style="margin-left:auto;font-size:.7rem;opacity:.65">Email →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="foot ani d4" style="margin-top:32px">
+    KK SHOP CO., LTD. &nbsp;|&nbsp; <a href="https://www.kkshop.cc" target="_blank">www.kkshop.cc</a> &nbsp;|&nbsp; Phnom Penh, Cambodia &nbsp;|&nbsp; <span class="en">Confidential Investment Deck — June 2026</span><span class="ko">기밀 투자 제안서 — 2026년 6월</span>
+  </div>
+</section>
+
+<!-- KAKAO TOAST -->
+<div id="toast">✅ <span class="en">komy007 copied! Paste in KakaoTalk search.</span><span class="ko">komy007 복사 완료! 카카오톡 검색창에 붙여넣기.</span><span class="kh">បានចម្លង komy007! បិទភ្ជាប់ក្នុង KakaoTalk។</span></div>
+
+<script>
+/* ========== AURORA CANVAS ========== */
+(function(){
+  const c=document.getElementById('bgc'),ctx=c.getContext('2d');
+  let W,H,t=0;
+  function rsz(){W=c.width=innerWidth;H=c.height=innerHeight}
+  rsz();addEventListener('resize',rsz);
+  const orbs=[
+    {x:.12,y:.18,r:.58,h:225,s:1.0},
+    {x:.88,y:.78,r:.62,h:205,s:.75},
+    {x:.5, y:.5, r:.48,h:35, s:1.15},
+    {x:.05,y:.88,r:.42,h:260,s:.68},
+    {x:.92,y:.12,r:.38,h:340,s:.9},
+  ];
+  const pts=Array.from({length:40},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:Math.random()*1.4+.3,vy:Math.random()*.35+.08,
+    vx:(Math.random()-.5)*.12,a:Math.random()*.35+.08,
+    ph:Math.random()*Math.PI*2
+  }));
+  function draw(){
+    t+=.0004;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#090d1e';ctx.fillRect(0,0,W,H);
+    orbs.forEach((o,i)=>{
+      const ox=(o.x+Math.sin(t*o.s+i)*.09)*W;
+      const oy=(o.y+Math.cos(t*o.s*.65+i)*.07)*H;
+      const r=Math.min(W,H)*o.r;
+      const g=ctx.createRadialGradient(ox,oy,0,ox,oy,r);
+      const a=o.h===35?.065:.045;
+      g.addColorStop(0,`hsla(${o.h},65%,55%,${a})`);
+      g.addColorStop(1,'transparent');
+      ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    });
+    ctx.save();
+    pts.forEach(p=>{
+      p.y-=p.vy;p.x+=p.vx;
+      if(p.y<-8){p.y=H+8;p.x=Math.random()*W}
+      ctx.globalAlpha=p.a*(.4+.6*Math.sin(t*2.5+p.ph));
+      ctx.fillStyle='#e8a020';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    });
+    ctx.restore();
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ========== INTRO ========== */
+addEventListener('load',()=>setTimeout(()=>document.getElementById('intro').classList.add('out'),1400));
+
+/* ========== LANGUAGE — 3-way ========== */
+function setLang(lang){
+  document.body.dataset.lang=lang;
+  document.documentElement.lang=lang==='kh'?'km':lang;
+  localStorage.setItem('kk-lang',lang);
+  document.querySelectorAll('.lang-sel button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+}
+document.querySelectorAll('.lang-sel button').forEach(btn=>{
+  btn.addEventListener('click',function(){setLang(this.dataset.l);});
+});
+(function(){
+  const saved=localStorage.getItem('kk-lang');
+  let lang='en';
+  if(saved){lang=saved;}
+  else{
+    const prefs=navigator.languages||[navigator.language||'en'];
+    for(const p of prefs){
+      const l=p.toLowerCase();
+      if(l.startsWith('ko')){lang='ko';break;}
+      if(l.startsWith('km')){lang='kh';break;}
+    }
+  }
+  setLang(lang);
+})();
+
+/* ========== MOBILE MENU ========== */
+document.getElementById('ham').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
+
+/* ========== SIDE DOTS + PROGRESS ========== */
+const secs=[...document.querySelectorAll('.sec')];
+const sdots=document.getElementById('sdots');
+const pbar=document.getElementById('pbar');
+secs.forEach((s,i)=>{
+  const d=document.createElement('div');
+  d.className='sd'+(i===0?' on':'');
+  d.title=s.dataset.lbl||'';
+  d.onclick=()=>s.scrollIntoView({behavior:'smooth',block:'start'});
+  sdots.appendChild(d);
+});
+const dots=[...sdots.querySelectorAll('.sd')];
+
+/* ========== INTERSECTION OBSERVER ========== */
+const navLinks=[...document.querySelectorAll('.nav-links a')];
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      const i=secs.indexOf(e.target);
+      dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+      pbar.style.width=((i+1)/secs.length*100)+'%';
+      const id=e.target.id;
+      navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+      // trigger counters
+      e.target.querySelectorAll('[data-count]').forEach(el=>animCount(el));
+      // trigger progress bars
+      e.target.querySelectorAll('.prog-fill').forEach(el=>{el.style.width=el.dataset.pct+'%'});
+    }
+  });
+},{threshold:.3});
+secs.forEach(s=>io.observe(s));
+
+/* ========== COUNTER ANIMATION ========== */
+function animCount(el){
+  if(el._done)return;el._done=true;
+  const tgt=parseFloat(el.dataset.count);
+  const pre=el.dataset.pre||'';const suf=el.dataset.suf||'';
+  const isF=!Number.isInteger(tgt);
+  const dur=1300,st=performance.now();
+  function tick(now){
+    const p=Math.min((now-st)/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    const val=tgt*ease;
+    el.textContent=pre+(isF?val.toFixed(1):Math.round(val).toLocaleString())+suf;
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ========== KAKAO ========== */
+function kakaoClick(){
+  navigator.clipboard.writeText('komy007').then(()=>{
+    const t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2800);
+  }).catch(()=>alert('KakaoTalk ID: komy007'));
+}
+</script>
+</body>
+</html>
